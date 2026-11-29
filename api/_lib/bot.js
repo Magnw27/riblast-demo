@@ -388,6 +388,7 @@ const COMMANDS = {
         inline_keyboard: [
           [btn(`📋 Antrian (${a.n})`, "m:q"), btn("📊 Statistik", "m:s")],
           [btn("👥 User baru", "m:u"), btn("⚙️ Pengaturan", "m:g")],
+          [btn("📢 Pengumuman web", "m:announce"), btn("🪟 Popup iklan", "m:popup")],
           [btn("🩺 Cek sistem", "m:h"), btn("❓ Bantuan", "m:?")],
         ],
       },
@@ -694,6 +695,22 @@ async function handleFreeText({ say, msg, text }) {
   const q = await db();
   const reply = msg.reply_to_message;
 
+  const promptText = String(reply?.text ?? "");
+  if (promptText.includes("Atur pengumuman website") || promptText.includes("Atur popup iklan website")) {
+    const parts = text.split("|").map(v => v.trim()), isPopup = promptText.includes("popup iklan");
+    if (parts.length < 2 || !parts[0] || !parts[1]) return say("Format belum lengkap. Isi minimal: <code>Judul | Isi</code>.", { reply_to_message_id: msg.message_id });
+    const [title, body, mediaRaw = "-", typeRaw = "image", linkRaw = "-"] = parts;
+    const validUrl = value => { try { const u = new URL(value); return u.protocol === "https:" ? u.href : null; } catch { return null; } };
+    const mediaUrl = mediaRaw === "-" || !mediaRaw ? "" : validUrl(mediaRaw);
+    const linkUrl = linkRaw === "-" || !linkRaw ? "" : validUrl(linkRaw);
+    if (mediaRaw !== "-" && mediaRaw && !mediaUrl) return say("URL media harus HTTPS yang valid.", { reply_to_message_id: msg.message_id });
+    if (isPopup && linkRaw !== "-" && linkRaw && !linkUrl) return say("URL tombol harus HTTPS yang valid.", { reply_to_message_id: msg.message_id });
+    const payload = { id: String(Date.now()), title: title.slice(0, 100), text: body.slice(0, 1800), mediaUrl, mediaType: String(typeRaw).toLowerCase() === "video" ? "video" : "image", updatedAt: new Date().toISOString() };
+    if (isPopup) { payload.linkUrl = linkUrl || ""; await setSetting(q, "popup", JSON.stringify(payload)); }
+    else { payload.meta = "Diperbarui " + new Date().toLocaleString("id-ID", { timeZone: "Asia/Jakarta" }); await setSetting(q, "announce", JSON.stringify(payload)); }
+    return say(isPopup ? "✅ Popup iklan tersimpan." : "✅ Pengumuman tersimpan dan tampil di website.", { reply_to_message_id: msg.message_id });
+  }
+
   // Stock nomor: balasan atas prompt /stock, atau daftar nomor (2+ baris) yang dikirim langsung.
   const lines = text.split(/\n+/).map((l) => l.trim()).filter(Boolean);
   const looksLikeList = !reply && lines.length >= 2 && lines.every((l) => /^\+?[\d\s-]{8,20}$/.test(l));
@@ -746,6 +763,13 @@ export async function handleCallback(cb) {
 
   if (kind === "m") {
     await answer(cb);
+    if (a === "announce" || a === "popup") {
+      const isPopup = a === "popup"; await answer(cb);
+      return say(isPopup
+        ? "<b>🪟 Atur popup iklan website</b>\\nFormat: <code>Judul | Isi | URL media (opsional) | image/video | URL tombol (opsional)</code>\\nGunakan URL HTTPS publik; pakai - untuk kolom opsional."
+        : "<b>📢 Atur pengumuman website</b>\\nFormat: <code>Judul | Isi | URL media (opsional) | image/video</code>\\nGunakan URL HTTPS publik; pakai - untuk kolom opsional.",
+        { reply_markup: { force_reply: true, selective: true, input_field_placeholder: "Judul | Isi | https://... | image" } });
+    }
     const fn = { q: COMMANDS.pending, s: COMMANDS.stats, u: COMMANDS.users, g: COMMANDS.settings, h: COMMANDS.health, "?": COMMANDS.help }[a];
     return fn?.({ ...ctx, rest: "", args: [], msg: cb.message });
   }
