@@ -35,7 +35,7 @@ const DEFAULT_CFG = {
     { name: "Inggris", code: "+44", price: 6500, available: true },
     { name: "Amerika Serikat", code: "+1", price: 6000, available: true }
   ],
-  maintenance: { on: false, message: "" }, announcement: "", wa: "", stats: null
+  maintenance: { on: false, message: "" }, announcement: "", announcementData: null, popupData: null, wa: "", stats: null
 };
 let CFG = DEFAULT_CFG, ME = null;
 
@@ -134,16 +134,39 @@ function applyConfig() {
   $("#oClosed").hidden = !m.on;
   $("#oClosedMsg").textContent = m.message || "Coba lagi sebentar lagi.";
 
-  const ann = $("#announce"), text = CFG.announcement || "";
+  const data = CFG.announcementData || { text: CFG.announcement || "" }, ann = $("#announce");
+  const text = data.text || CFG.announcement || "";
   const closed = (() => { try { return sessionStorage.getItem("rb_ann") === text; } catch { return false; } })();
+  $("#announceTitle").textContent = data.title || "Pengumuman RipBlast";
   $("#announceText").textContent = text;
+  $("#announceMeta").textContent = data.meta || "Informasi terbaru";
+  renderMedia($("#announceMedia"), data.mediaUrl, data.mediaType);
   ann.hidden = !text || closed;
+  renderAdPopup(CFG.popupData);
   updSummary();
+}
+function safePublicUrl(value) { try { const u = new URL(value, location.origin); return ["https:","http:"].includes(u.protocol) ? u.href : ""; } catch { return ""; } }
+function renderMedia(host, url, type) {
+  host.replaceChildren(); const src = safePublicUrl(url); host.hidden = !src; if (!src) return;
+  if (type === "video") { const v = document.createElement("video"); v.src = src; v.controls = true; v.playsInline = true; v.preload = "metadata"; host.append(v); }
+  else { const i = document.createElement("img"); i.src = src; i.alt = "Media RipBlast"; i.loading = "lazy"; host.append(i); }
+}
+function renderAdPopup(data) {
+  const w = $("#adPopup"); if (!w || !data?.text) return;
+  const key = "rb_ad_" + String(data.id || data.updatedAt || data.title || "active");
+  try { if (sessionStorage.getItem(key)) return; } catch {}
+  $("#adTitle").textContent = data.title || "Info RipBlast"; $("#adText").textContent = data.text;
+  renderMedia($("#adMedia"), data.mediaUrl, data.mediaType);
+  const a = $("#adLink"), href = safePublicUrl(data.linkUrl || ""); a.hidden = !href; if (href) a.href = href;
+  const close = () => { w.hidden = true; try { sessionStorage.setItem(key, "1"); } catch {} };
+  w.querySelectorAll("[data-ad-close]").forEach(x => x.addEventListener("click", close, { once: true }));
+  w.hidden = false;
 }
 $("#announceClose").addEventListener("click", () => {
   $("#announce").hidden = true;
   try { sessionStorage.setItem("rb_ann", CFG.announcement || ""); } catch { /* abaikan */ }
 });
+document.addEventListener("keydown", e => { if (e.key === "Escape" && $("#adPopup")) $("#adPopup").hidden = true; });
 
 /* ===== Form order ===== */
 const oq = $("#oq"), on = $("#on");
