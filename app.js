@@ -78,7 +78,7 @@ let CFG = DEFAULT_CFG, ME = null;
     if (now - last > 240 && ps.length < MAXP) { last = now; ps.push({ a: Math.random() * 6.283, d: 36, sp: .6 + Math.random() * .8, ok: Math.random() < .94 }); }
     draw(now);
   }
-  const set = v => { if (v && !rm && !run) { run = true; lastFrame = 0; requestAnimationFrame(loop); } else if (!v) run = false; };
+  const set = v => { if (mobile || rm) { run = false; if (v) draw(0); return; } if (v && !run) { run = true; lastFrame = 0; requestAnimationFrame(loop); } else if (!v) run = false; };
   let vis = true;
   new IntersectionObserver(e => { vis = e[0].isIntersecting; set(vis && !document.hidden); }).observe(c);
   document.addEventListener("visibilitychange", () => set(vis && !document.hidden));
