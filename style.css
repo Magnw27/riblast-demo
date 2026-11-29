@@ -400,3 +400,78 @@ body[data-page="home"] #order, body[data-page="home"] #contact { display:none !i
 body[data-page="order"] #home, body[data-page="order"] #tentang, body[data-page="order"] .ticker { display:none !important; }
 body[data-page="order"] main { padding-top: 76px; }
 @media(max-width:640px){ body[data-page="order"] main { padding-top: 54px; } }
+
+
+/* RipBlast Unslop design pass — quiet graphite chrome, silver brand accent */
+:root{
+  --bg:#090a0c;--ink:#f0f1f2;--mute:#a0a3a8;--line:rgba(232,236,241,.10);
+  --line2:rgba(232,236,241,.16);--hot:#c8cdd3;--hot2:#e8ebef;--blue:#c5cbd2;
+  --mint:#c7d0d8;--amber:#d3d0c8;--card:#15171a;--panel:#111316;--r:16px;
+  --ease:cubic-bezier(.22,.7,.25,1)
+}
+body{background:var(--bg);color:var(--ink);font-family:Figtree,system-ui,sans-serif}
+.aurora{display:none!important}
+.nav{background:rgba(15,17,20,.96);border:1px solid var(--line);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-radius:16px;box-shadow:none}
+.logo{gap:10px;font-size:1.12rem}
+.logo b{font-weight:600;letter-spacing:-.02em}
+.brand-mark{display:block;width:34px;height:34px;object-fit:contain;flex:none}
+.links a{border-radius:9px}
+.links a:hover,.links a.on{background:#22262b;color:#fff}
+.nav-group-label{letter-spacing:0;text-transform:none;font-size:.68rem}
+.btn{background:#d5d9de;color:#101215;border:1px solid #e2e5e9;border-radius:10px;box-shadow:none;font-weight:600;transition:background .18s var(--ease),color .18s var(--ease),transform .18s var(--ease),border-color .18s var(--ease)}
+.btn::after{display:none}
+.btn:hover{background:#f1f3f5;color:#08090a;box-shadow:none;transform:translateY(-1px)}
+.btn:active{transform:scale(.985)}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line2)}
+.btn.ghost:hover{background:#202328}
+.card,.menu,.dlg{background:#141619;border:1px solid var(--line);box-shadow:none;border-radius:14px}
+.menu{background:#141619}
+.menu button:hover,.menu button:focus-visible{background:#24282d}
+.pill,.live{background:#1a1e22;color:#d8dde2;border:1px solid var(--line);border-radius:8px}
+.dot{background:#b9c0c8;box-shadow:none}
+.section-kicker{color:#c7cdd4;letter-spacing:0;text-transform:none;font-weight:600}
+.section-kicker.compact{letter-spacing:0}
+.hero h1 .hl{color:#d8dde2}
+.hero .lead,.sub,.fineprint,.trust-item div>span{color:var(--mute)}
+.trust-strip{border-radius:14px;background:#202328;border-color:var(--line)}
+.trust-item{background:#141619}
+.trust-icon,.trust-icon.mint,.trust-icon.amber{background:#252a30;color:#d4d9df;border-radius:9px}
+.formcard,.dashcard{background:#141619}
+input,select,textarea{background:#0e1012!important;color:var(--ink)!important;border:1px solid #34383e!important;border-radius:9px!important}
+input:focus,select:focus,textarea:focus{border-color:#aeb6bf!important;outline:2px solid rgba(190,199,208,.18)!important}
+.cc-in,.qty,.sum,.tiles>div,.orders li,.seg{background:#101215;border-color:var(--line)}
+.cc:has(input:checked) .cc-in,.seg button.on{background:#252a30;border-color:#aeb6bf;color:#f5f6f7}
+.cc-in em,.sum dd,.tiles b{color:#e2e6ea}
+.steps li{color:#aeb3b9}
+.steps b{background:#252a30;color:#e1e5e9}
+.stage{filter:none}
+.chip{background:#171a1e;border:1px solid var(--line);color:#d7dce1;box-shadow:none;backdrop-filter:none}
+.ticker{border-color:var(--line)}
+.ticker-track{color:#9da3aa}
+.faq details{background:#141619;border:1px solid var(--line);border-radius:10px}
+.faq summary{padding:16px}
+.faq details p{padding:0 16px 16px;color:var(--mute)}
+.tabbar{background:rgba(16,18,21,.98);border:1px solid var(--line);box-shadow:none;border-radius:14px}
+.tabbar a{color:#a6abb1}
+.tabbar a.on{color:#f1f3f5}
+.toast{background:#202429;border:1px solid var(--line);box-shadow:none}
+:focus-visible{outline:2px solid #c4cbd2;outline-offset:3px}
+.reveal{opacity:0;transform:translate3d(0,12px,0);transition:opacity .42s var(--ease),transform .42s var(--ease)}
+.reveal.vis{opacity:1;transform:none}
+.menu{animation:menu-in .18s var(--ease)}
+@keyframes menu-in{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:760px){
+  .nav{top:8px;width:calc(100% - 16px);padding:6px 8px;border-radius:12px}
+  .links{gap:4px}
+  .links a{padding:8px 9px;font-size:.84rem}
+  .nav-group-label,.nav-separator{display:none}
+  .brand-mark{width:30px;height:30px}
+  .logo{font-size:1rem}
+  .tabbar{bottom:max(8px,env(safe-area-inset-bottom));width:calc(100% - 16px);border-radius:12px}
+  .btn{min-height:44px}
+  button,input,select,textarea,a{touch-action:manipulation}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  .reveal{opacity:1;transform:none}
+}
