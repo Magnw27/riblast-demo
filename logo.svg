@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-labelledby="title">
+<title id="title">RipBlast metallic geometric emblem</title>
+<path d="M60 5 110 34v52L60 115 10 86V34Z" fill="none" stroke="#dce1e6" stroke-width="5" stroke-linejoin="round"/>
+<path d="M60 19 35 70 13 85 49 66 60 54 71 66 107 85 85 70Z" fill="none" stroke="#aeb7c1" stroke-width="3.2" stroke-linejoin="round"/>
+<path d="M60 19 45 54 60 44 75 54Z" fill="#edf0f3"/>
+<path d="M45 54 28 78 60 61 92 78 75 54 60 44Z" fill="#89939e"/>
+<path d="M28 78 60 65 92 78 60 101Z" fill="none" stroke="#dce1e6" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M60 19V44M60 65V101" stroke="#f5f6f7" stroke-width="2" opacity=".8"/>
+</svg>
