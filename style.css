@@ -475,3 +475,34 @@ input:focus,select:focus,textarea:focus{border-color:#aeb6bf!important;outline:2
   *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
   .reveal{opacity:1;transform:none}
 }
+
+/* Motion policy: one restrained reveal, no decorative infinite loops */
+.dot::after,.chip,.ticker-track,.tag i,.prog li.cur::before,.gate svg,.empty-ring i,
+.steps li,.btn,.card,.iconbtn,.cc-in,.qty button,.faq details,.faq summary::after,
+.menu,.announce,.order,.order.flash,.order.new,.sum dd.bump,.orow2.otp-ready{
+  animation:none!important;
+}
+.ticker-track{transform:none!important;will-change:auto}
+.ticker-track>*{margin-inline:0}
+.reveal{opacity:0;transform:translate3d(0,10px,0);transition:opacity .42s var(--ease),transform .42s var(--ease)}
+.reveal.vis{opacity:1;transform:translate3d(0,0,0)}
+@media(max-width:760px){
+  .hero{min-height:auto;padding-top:112px;padding-bottom:24px;gap:22px}
+  .stage{border-radius:18px}
+  .chip{font-size:.76rem;padding:7px 10px}
+  section{padding-top:64px}
+  .trust-strip+section{padding-top:68px}
+  .card{padding:18px}
+  .formcard{position:static}
+  .g12{gap:12px}
+  .countries{gap:8px}
+  .cc-in{padding:11px;border-radius:10px}
+  .qty{gap:8px}
+  .qchips{width:100%;margin:4px 0 0;justify-content:space-between}
+  .qchips button{flex:1}
+  .tabbar{padding-bottom:env(safe-area-inset-bottom)}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .reveal{opacity:1;transform:none;transition:none}
+}
