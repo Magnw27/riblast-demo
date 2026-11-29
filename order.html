@@ -50,10 +50,8 @@
   </div>
 </header>
 
-<div class="announce" id="announce" role="status" hidden>
-  <span class="ann-ico" aria-hidden="true">📢</span><span id="announceText"></span>
-  <button type="button" id="announceClose" aria-label="Tutup pengumuman">&times;</button>
-</div>
+<section class="announce-board wrap" id="announce" aria-labelledby="announceTitle" hidden><div class="announce-copy"><span class="announce-kicker">RIPBLAST / UPDATE</span><h2 id="announceTitle">Pengumuman</h2><p id="announceText"></p><span class="announce-date" id="announceMeta">Informasi terbaru</span></div><div class="announce-media" id="announceMedia" hidden></div><button type="button" class="announce-close" id="announceClose" aria-label="Tutup pengumuman">×</button></section>
+<div class="ad-overlay" id="adPopup" hidden role="dialog" aria-modal="true" aria-labelledby="adTitle"><button class="ad-backdrop" type="button" data-ad-close aria-label="Tutup popup"></button><section class="ad-dialog"><button class="ad-close" type="button" data-ad-close aria-label="Tutup">×</button><div class="ad-media" id="adMedia" hidden></div><div class="ad-copy"><span class="announce-kicker">RIPBLAST / FEATURED</span><h2 id="adTitle">Info RipBlast</h2><p id="adText"></p><a class="btn" id="adLink" href="#" hidden>Lihat selengkapnya</a></div></section></div>
 
 <main>
 <section id="home" class="wrap hero">
