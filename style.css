@@ -529,3 +529,26 @@ input,select,textarea,.cc-in,.qty,.sum,.tiles>div,.orders li,.seg{background:rgb
 .ad-overlay{position:fixed;inset:0;z-index:999;display:grid;place-items:center;padding:16px}.ad-backdrop{position:absolute;inset:0;border:0;background:rgba(1,3,7,.76);backdrop-filter:blur(10px)}.ad-dialog{position:relative;z-index:1;width:min(100%,540px);max-height:88svh;overflow:auto;border:1px solid rgba(226,234,244,.18);border-radius:26px;padding:14px;background:rgba(20,24,31,.94);box-shadow:0 28px 90px rgba(0,0,0,.5);backdrop-filter:blur(22px)}.ad-media{margin-bottom:14px}.ad-copy{padding:12px 14px 18px}.ad-close{top:20px;right:20px}
 @media(max-width:760px){.announce-board{grid-template-columns:1fr;gap:16px;padding:20px;border-radius:22px;margin:16px auto}.announce-media{order:-1}.ad-dialog{border-radius:22px;padding:10px}.ad-copy{padding:12px 8px 16px}}
 @media(prefers-reduced-motion:reduce){.announce-board,.ad-dialog{transition:none!important}}
+
+/* Unslop refinement: quiet graphite chrome, restrained glass, deliberate motion */
+:root{--rb-bg:#0b0d11;--rb-surface:#14171c;--rb-raised:#1c2027;--rb-border:rgba(231,237,245,.09);--rb-text:#edf0f4;--rb-secondary:#b3bbc6;--rb-muted:#929ba8;--rb-accent:#d7dee8;--rb-ease:cubic-bezier(.22,1,.36,1)}
+body{background:var(--rb-bg);color:var(--rb-text)}
+.aurora{display:none!important}
+.nav{background:rgba(17,20,25,.9)!important;border:1px solid var(--rb-border)!important;box-shadow:none!important;backdrop-filter:blur(14px)}
+.card,.formcard,.dashcard,.trust-strip,.faq details{background:var(--rb-surface)!important;border:1px solid var(--rb-border)!important;box-shadow:none!important;backdrop-filter:none!important}
+.stage{background:#11151b!important;border:1px solid var(--rb-border)!important;box-shadow:none!important;backdrop-filter:none!important}
+.btn{transition:background-color .16s var(--rb-ease),border-color .16s var(--rb-ease),color .16s var(--rb-ease),transform .16s var(--rb-ease);box-shadow:none!important}
+.btn:not(.ghost){background:#e5e9ef;color:#101319;border:1px solid #e5e9ef}
+.btn.ghost{background:#1a1e25;color:var(--rb-text);border:1px solid var(--rb-border)}
+.btn:focus-visible,a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #d7dee8;outline-offset:3px}
+.pill,.chip,.steps li,.live{background:#171b21!important;border:1px solid var(--rb-border)!important;backdrop-filter:none!important;box-shadow:none!important}
+input,select,textarea,.cc-in,.qty,.sum,.tiles>div,.orders li,.seg{background:#11151b!important;border-color:var(--rb-border)!important}
+.announce-board{background:rgba(20,23,28,.9);border-color:var(--rb-border);box-shadow:none;border-radius:18px;backdrop-filter:blur(14px)}
+.ad-dialog{background:rgba(20,23,28,.97);border-color:var(--rb-border);box-shadow:0 24px 72px rgba(0,0,0,.42);border-radius:18px}
+.announce-media,.ad-media{border-color:var(--rb-border);border-radius:12px}
+.announce-copy h2,.ad-copy h2{font-weight:600;letter-spacing:-.02em}
+.announce-kicker{font-size:12px;letter-spacing:.02em;text-transform:none;color:var(--rb-muted)}
+h1,h2,h3{font-weight:600}
+@media(hover:hover) and (pointer:fine){.btn:hover{transform:translateY(-1px)}}
+@media(max-width:760px){.announce-board{border-radius:16px}.ad-dialog{border-radius:16px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
