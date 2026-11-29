@@ -49,7 +49,9 @@ export function publicConfig(s) {
       available: inStock(s, name),
     })),
     maintenance: { on: isMaintenance(s), message: s.maintenance_msg || "" },
-    announcement: s.announce || "",
+    announcement: (() => { try { const v = JSON.parse(s.announce || "null"); return v?.text || s.announce || ""; } catch { return s.announce || ""; } })(),
+    announcementData: (() => { try { const v = JSON.parse(s.announce || "null"); return v && typeof v === "object" ? v : { text: s.announce || "" }; } catch { return { text: s.announce || "" }; } })(),
+    popupData: (() => { try { const v = JSON.parse(s.popup || "null"); return v && typeof v === "object" ? v : (s.popup ? { text: s.popup } : null); } catch { return s.popup ? { text: s.popup } : null; } })(),
     wa: s.wa || "",
   };
 }
