@@ -35,3 +35,8 @@ https://heydamir.design/unslop
 ## Development
 
 The repository targets Node.js 22. The existing package script is `npm run dev` (Vercel development server). Configure the required Vercel environment variables before testing API-dependent flows.
+
+
+## UI design system
+
+This repository includes a project-local copy of the [Unslop UI skill](https://github.com/heydamir/unslop) under `.agents/skills/unslop/`, used as design guidance for spacing, neutral surfaces, typography, icon restraint, responsive layout and purposeful motion. The skill is by Damir Sokolovsky and is licensed CC BY 4.0; the original attribution and license notice are retained in the skill file.
